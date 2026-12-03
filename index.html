@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#fff9fb" />
-<title>Kirakira Store</title>
+<title>Kirakira × Jims Honey — Store Portal</title>
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ---------------------------------------------------------------
    Kirakira Studio — design tokens
@@ -45,6 +45,59 @@
   --font-display: 'Zen Maru Gothic', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---------------------------------------------------------------
+   Multi-store theming. The app serves two shops that share one
+   counter: Kirakira Studio (default tokens above) and Jims Honey
+   Balunijuk. <html data-store="..."> is set by StoreProvider and
+   swaps the whole token set, so every component re-skins itself.
+     jims   — warm ivory + espresso ink + honey-gold accent, serif
+              display type and tighter corners (boutique feel).
+     portal — neutral skin for the shared sign-in screen.
+   ----------------------------------------------------------------*/
+:root[data-store="jims"] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-sunken: #f3ede3;
+  --ink: #1c1917;
+  --ink-soft: #6b6257;
+  --ink-faint: #a69c8e;
+  --border: #e7dfd2;
+  --accent: #9a6b1f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f4e8d2;
+  --lavender: #57534e;
+  --lavender-soft: #ece7df;
+  --mint: #2f8f6b;
+  --mint-soft: #dcefe6;
+  --amber: #c8641e;
+  --amber-soft: #f9e6d6;
+  --danger: #c8402f;
+  --danger-soft: #f8e1dc;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.10);
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+:root[data-store="jims"] .sidebar-brand h1 { letter-spacing: 0.04em; font-size: 19px; }
+:root[data-store="jims"] .sidebar-brand .jp { letter-spacing: 0.18em; text-transform: uppercase; font-size: 10px; font-weight: 600; }
+:root[data-store="jims"] .page-header h2 { letter-spacing: 0.01em; }
+:root[data-store="jims"] .btn-primary { background: var(--ink); }
+:root[data-store="jims"] .sidebar-nav a.active,
+:root[data-store="jims"] .mobile-tab.active { box-shadow: inset 0 0 0 1px rgba(154, 107, 31, 0.25); }
+
+:root[data-store="portal"] {
+  --bg: #f6f5f3;
+  --surface-sunken: #efedea;
+  --ink: #26232b;
+  --ink-soft: #6b6773;
+  --ink-faint: #a7a3ae;
+  --border: #e4e1dc;
+  --accent: #2b2438;
+  --accent-soft: #e6e3ea;
 }
 
 * { box-sizing: border-box; }
@@ -96,6 +149,25 @@ a { color: inherit; }
 .role-badge.manager { background: var(--lavender-soft); color: var(--lavender); }
 .role-badge.staff { background: var(--mint-soft); color: var(--mint); }
 .main-content { flex: 1; padding: 32px 40px; max-width: 1200px; }
+
+/* ---------- Store identity bits ---------- */
+.store-chip {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap; font-family: var(--font-body); vertical-align: middle;
+}
+.store-switch { display: flex; gap: 4px; background: var(--surface-sunken); padding: 4px; border-radius: 999px; }
+.store-switch button {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; background: transparent; padding: 6px 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap;
+}
+.store-switch button img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+.store-switch button.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.brand-logo { border-radius: 50%; object-fit: cover; background: #fff; border: 1px solid var(--border); }
+.portal-brands { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.portal-brand { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-soft); width: 110px; }
+.portal-brand img { width: 64px; height: 64px; }
+.portal-x { color: var(--ink-faint); font-size: 18px; margin-bottom: 20px; }
 .page-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
 .page-header h2 { font-size: 26px; }
 .page-header .subtitle { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
@@ -412,7 +484,7 @@ import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
 import { HashRouter, Routes, Route, Navigate, NavLink } from "https://esm.sh/react-router-dom@6.26.0?deps=react@18.3.1,react-dom@18.3.1";
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc,
   collection, query, where, orderBy, limit, serverTimestamp, runTransaction,
@@ -444,6 +516,57 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
+
+// ============================================================================
+// STORES — the two shops sharing this counter.
+// ============================================================================
+// One Firebase project, one set of collections. Every product, sale, void,
+// stock adjustment, shift, and audit entry carries a `store` field; documents
+// written before multi-store existed have no such field and are treated as
+// Kirakira ("kks"). The SKU prefix is what makes a scanned barcode
+// self-identifying: KRK-xxx is always Kirakira, JMS-xxx is always Jims.
+//
+// To edit Jims' receipt details (phone, motto), change `receipt` below.
+const STORES = {
+  kks: {
+    id: "kks", name: "Kirakira Studio", short: "Kirakira", tagline: "キラキラ Studio",
+    logo: "logo.png", skuPrefix: "KRK", counterId: "sku", themeColor: "#fff9fb",
+    chip: { bg: "#ffe3ee", fg: "#d93f7c" },
+    categories: ["Stationery", "Apparel", "Accessories", "Homeware", "Bags", "Plush & Toys", "Other"],
+    receipt: {
+      name: "Kirakira Studio", jp: "キラキラ", motto: "Pretty Things for Everyday",
+      addressLines: ["Jl. Kampus Peradaban no 23", "Balun Ijuk - Bangka, Babel 33172"],
+      phone: "+62 857-8831-3235  ",
+      thanks: "Thank you for shopping with us! ✦", social: "IG: @kirakirastudio_bangka",
+    },
+  },
+  jims: {
+    id: "jims", name: "Jims Honey Balunijuk", short: "Jims Honey", tagline: "Balunijuk",
+    logo: "logo-jims.png", skuPrefix: "JMS", counterId: "sku-jims", themeColor: "#faf7f2",
+    chip: { bg: "#f4e8d2", fg: "#7d5516" },
+    categories: ["Bags", "Wallets", "Watches", "Accessories", "Gift Sets", "Other"],
+    receipt: {
+      name: "Jims Honey Balunijuk", jp: "", motto: "",
+      addressLines: ["Jl. Kampus Peradaban no 23", "Balun Ijuk - Bangka, Babel 33172"],
+      phone: "",
+      thanks: "Thank you for shopping with us!", social: "IG: @jimshoney_balunijuk",
+    },
+  },
+};
+const STORE_IDS = Object.keys(STORES);
+const DEFAULT_STORE = "kks";
+
+// Which store a Firestore document belongs to (legacy docs => Kirakira).
+function storeIdOf(data) { return data && STORES[data.store] ? data.store : DEFAULT_STORE; }
+
+// Which stores a signed-in user may work in. Set `stores: ["jims"]` (or
+// ["kks"], or both) on the user's profile document to scope an account.
+// Accounts created before multi-store have no `stores` field and keep
+// access to everything, so nobody is locked out by this upgrade.
+function resolveUserStores(profile) {
+  const list = Array.isArray(profile?.stores) ? profile.stores.filter((s) => STORES[s]) : [];
+  return list.length ? list : STORE_IDS;
+}
 
 // ============================================================================
 // Auth context
@@ -492,6 +615,61 @@ function useAuth() {
 }
 
 // ============================================================================
+// Store context — which store's back office is on screen (inventory, labels,
+// analytics, adjustments, shift, export) and which skin is applied. The POS
+// itself is store-agnostic: it resolves each scanned item's store by itself.
+// ============================================================================
+const StoreContext = createContext(null);
+
+function StoreProvider({ children }) {
+  const { user, profile } = useAuth();
+  const userStores = useMemo(() => resolveUserStores(profile), [profile]);
+  const [stored, setStored] = useState(() => { try { return localStorage.getItem("activeStore"); } catch (e) { return null; } });
+  const activeStore = userStores.includes(stored) ? stored : userStores[0];
+
+  function setActiveStore(id) {
+    setStored(id);
+    try { localStorage.setItem("activeStore", id); } catch (e) { /* private mode — fine */ }
+  }
+
+  useEffect(() => {
+    const store = STORES[activeStore];
+    document.documentElement.dataset.store = user ? activeStore : "portal";
+    document.title = user ? `${store.name} — POS` : "Kirakira × Jims Honey — Store Portal";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", user ? store.themeColor : "#f6f5f3");
+    document.querySelector('link[rel="icon"]')?.setAttribute("href", user ? store.logo : "logo.png");
+  }, [user, activeStore]);
+
+  const value = { activeStore, store: STORES[activeStore], setActiveStore, userStores };
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+}
+
+function useStore() {
+  const ctx = useContext(StoreContext);
+  if (!ctx) throw new Error("useStore must be used inside StoreProvider");
+  return ctx;
+}
+
+function StoreChip({ storeId, style }) {
+  const s = STORES[storeId] ?? STORES[DEFAULT_STORE];
+  return <span className="store-chip" style={{ background: s.chip.bg, color: s.chip.fg, ...style }}>{s.short}</span>;
+}
+
+function StoreSwitcher() {
+  const { activeStore, setActiveStore, userStores } = useStore();
+  if (userStores.length < 2) return null;
+  return (
+    <div className="store-switch" aria-label="Active store">
+      {userStores.map((id) => (
+        <button key={id} type="button" className={id === activeStore ? "active" : ""} onClick={() => setActiveStore(id)}>
+          <img src={STORES[id].logo} alt="" />{STORES[id].short}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ============================================================================
 // utils: pricing
 // ============================================================================
 function getEffectivePrice(product, now = new Date()) {
@@ -532,6 +710,8 @@ function normalizeSale(sale) {
   const subtotal = sale.subtotal ?? sale.total ?? 0;
   return {
     ...sale, items, subtotal,
+    store: storeIdOf(sale),
+    checkout: sale.checkout ?? null,
     productDiscountTotal: sale.productDiscountTotal ?? 0,
     transactionDiscount: sale.transactionDiscount ?? null,
     total: sale.total ?? subtotal,
@@ -609,26 +789,37 @@ async function updateSettings(data) {
 // ============================================================================
 const productsCol = collection(db, "products");
 
-async function listProducts() {
+// `store` may be a store id, an array of ids, or omitted (= every store).
+// Filtering happens client-side on purpose: legacy products have no `store`
+// field (so a where() clause would drop them) and it needs no new index.
+async function listProducts(store) {
   const snap = await getDocs(query(productsCol, orderBy("name")));
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const all = snap.docs.map((d) => { const data = d.data(); return { id: d.id, ...data, store: storeIdOf(data) }; });
+  if (!store) return all;
+  const allowed = Array.isArray(store) ? store : [store];
+  return all.filter((p) => allowed.includes(p.store));
 }
 
 async function getProduct(sku) {
   const snap = await getDoc(doc(db, "products", sku));
-  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+  if (!snap.exists()) return null;
+  const data = snap.data();
+  return { id: snap.id, ...data, store: storeIdOf(data) };
 }
 const findProductBySku = getProduct;
 
-async function createProduct(data) {
+async function createProduct(data, storeId = DEFAULT_STORE) {
+  const store = STORES[storeId];
   return await runTransaction(db, async (transaction) => {
-    const counterRef = doc(db, "counters", "sku");
+    // Each store has its own running counter: counters/sku (Kirakira, as
+    // before) and counters/sku-jims.
+    const counterRef = doc(db, "counters", store.counterId);
     const counterSnap = await transaction.get(counterRef);
     let nextValue = 0;
     if (counterSnap.exists()) nextValue = (counterSnap.data().current || 0) + 1;
 
     const alphaNum = nextValue.toString(36).toUpperCase().padStart(3, "0");
-    const newSku = `KRK-${alphaNum}`;
+    const newSku = `${store.skuPrefix}-${alphaNum}`;
 
     const productRef = doc(db, "products", newSku);
     const existingSnap = await transaction.get(productRef);
@@ -640,7 +831,7 @@ async function createProduct(data) {
     }
 
     transaction.set(counterRef, { current: nextValue }, { merge: true });
-    const newProductData = { ...data, sku: newSku, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+    const newProductData = { ...data, sku: newSku, store: storeId, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
     transaction.set(productRef, newProductData);
     return productRef;
   });
@@ -657,7 +848,7 @@ async function updateProduct(sku, data, actor) {
     const changed = fieldsToWatch.some((f) => data[f] !== undefined && Number(data[f]) !== Number(before[f]));
     if (changed) {
       await addDoc(collection(db, "auditLog"), {
-        type: "product_edit", sku, productName: before.name,
+        type: "product_edit", sku, productName: before.name, store: storeIdOf(before),
         actorUid: actor.uid, actorName: actor.name,
         before: { price: before.price ?? null, cost: before.cost ?? null, stock: before.stock ?? null },
         after: {
@@ -683,54 +874,72 @@ function stockStatus(product) {
 // ============================================================================
 // utils: sales
 // ============================================================================
-async function createSale({
-  items, subtotal, productDiscountTotal, transactionDiscount, total,
-  paymentMethod, amountReceived, changeGiven, discountApproval,
-  cashierUid, cashierName,
-}) {
-  const saleRef = doc(collection(db, "sales"));
-  const receiptNo = `KRK${Date.now().toString().slice(-8)}`;
+// One checkout can contain items from several stores. It is written as ONE
+// sale document PER STORE (so each store's revenue, voids, and reports stay
+// cleanly separate), but in a single transaction: either every store's sale
+// and every stock decrement lands, or none does.
+//
+// `sales` is an array of { store, items, subtotal, productDiscountTotal,
+// transactionDiscount, total, paymentMethod, amountReceived, changeGiven,
+// discountApproval, checkout }. `checkout` is null for a single-store sale,
+// or { id, total, amountReceived, changeGiven, parts } linking the halves of
+// a mixed basket that was paid for in one go.
+async function createCheckout({ sales, cashierUid, cashierName }) {
+  const stamp = Date.now();
+  const prepared = sales.map((s, i) => ({
+    ...s,
+    ref: doc(collection(db, "sales")),
+    receiptNo: `${STORES[s.store].skuPrefix}${(stamp + i).toString().slice(-8)}`,
+  }));
+  const allItems = prepared.flatMap((s) => s.items);
 
   await runTransaction(db, async (tx) => {
-    const productRefs = items.map((it) => doc(db, "products", it.productId));
+    const productRefs = allItems.map((it) => doc(db, "products", it.productId));
     const productSnaps = await Promise.all(productRefs.map((ref) => tx.get(ref)));
 
-    for (let i = 0; i < items.length; i++) {
+    for (let i = 0; i < allItems.length; i++) {
       const snap = productSnaps[i];
-      if (!snap.exists()) throw new Error(`Product ${items[i].name} no longer exists.`);
+      if (!snap.exists()) throw new Error(`Product ${allItems[i].name} no longer exists.`);
       const currentStock = snap.data().stock ?? 0;
-      if (currentStock < items[i].qty) {
-        throw new Error(`Not enough stock for ${items[i].name} (have ${currentStock}, need ${items[i].qty}).`);
+      if (currentStock < allItems[i].qty) {
+        throw new Error(`Not enough stock for ${allItems[i].name} (have ${currentStock}, need ${allItems[i].qty}).`);
       }
     }
     productSnaps.forEach((snap, i) => {
       const currentStock = snap.data().stock ?? 0;
-      tx.update(productRefs[i], { stock: currentStock - items[i].qty });
+      tx.update(productRefs[i], { stock: currentStock - allItems[i].qty });
     });
 
-    tx.set(saleRef, {
-      receiptNo, items, subtotal, productDiscountTotal,
-      transactionDiscount: transactionDiscount ?? null, total,
-      paymentMethod, amountReceived: amountReceived ?? total, changeGiven: changeGiven ?? 0,
-      discountApproval: discountApproval ?? null,
-      cashierUid, cashierName, createdAt: serverTimestamp(),
+    prepared.forEach((s) => {
+      tx.set(s.ref, {
+        store: s.store, receiptNo: s.receiptNo, items: s.items,
+        subtotal: s.subtotal, productDiscountTotal: s.productDiscountTotal,
+        transactionDiscount: s.transactionDiscount ?? null, total: s.total,
+        paymentMethod: s.paymentMethod, amountReceived: s.amountReceived ?? s.total, changeGiven: s.changeGiven ?? 0,
+        discountApproval: s.discountApproval ?? null, checkout: s.checkout ?? null,
+        cashierUid, cashierName, createdAt: serverTimestamp(),
+      });
     });
   });
 
-  return { id: saleRef.id, receiptNo };
+  return prepared.map((s) => ({ id: s.ref.id, receiptNo: s.receiptNo }));
 }
 
-async function listSales({ from, to, cashierUid } = {}) {
+// `store`: a store id, an array of ids, or omitted for all stores.
+async function listSales({ from, to, cashierUid, store } = {}) {
   const clauses = [];
   if (from) clauses.push(where("createdAt", ">=", Timestamp.fromDate(from)));
   if (to) clauses.push(where("createdAt", "<=", Timestamp.fromDate(to)));
   if (cashierUid) clauses.push(where("cashierUid", "==", cashierUid));
   const q = query(collection(db, "sales"), ...clauses, orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => {
+  const all = snap.docs.map((d) => {
     const data = d.data();
     return normalizeSale({ id: d.id, ...data, createdAt: data.createdAt?.toDate?.() ?? new Date() });
   });
+  if (!store) return all;
+  const allowed = Array.isArray(store) ? store : [store];
+  return all.filter((s) => allowed.includes(s.store));
 }
 
 // ============================================================================
@@ -741,6 +950,7 @@ const correctionsCol = collection(db, "corrections");
 async function requestCorrection({ sale, reason, uid, name, role }) {
   if (role === "manager") return applyApprovedCorrection({ sale, reason, uid, name });
   return addDoc(correctionsCol, {
+    store: storeIdOf(sale),
     originalSaleId: sale.id, originalReceiptNo: sale.receiptNo, items: sale.items,
     total: sale.total, paymentMethod: sale.paymentMethod, reason,
     requestedByUid: uid, requestedByName: name, requestedByRole: role,
@@ -759,6 +969,7 @@ async function applyApprovedCorrection({ sale, reason, uid, name }) {
       tx.update(productRefs[i], { stock: currentStock + sale.items[i].qty, updatedAt: serverTimestamp() });
     });
     tx.set(correctionRef, {
+      store: storeIdOf(sale),
       originalSaleId: sale.id, originalReceiptNo: sale.receiptNo, items: sale.items,
       total: sale.total, paymentMethod: sale.paymentMethod, reason,
       requestedByUid: uid, requestedByName: name, requestedByRole: "manager",
@@ -792,7 +1003,7 @@ async function rejectCorrection(correction, manager) {
   });
 }
 
-async function listCorrections({ status, requestedByUid } = {}) {
+async function listCorrections({ status, requestedByUid, store } = {}) {
   const clauses = [];
   if (status) clauses.push(where("status", "==", status));
   if (requestedByUid) clauses.push(where("requestedByUid", "==", requestedByUid));
@@ -800,8 +1011,8 @@ async function listCorrections({ status, requestedByUid } = {}) {
   const snap = await getDocs(q);
   return snap.docs.map((d) => {
     const data = d.data();
-    return { id: d.id, ...data, createdAt: data.createdAt?.toDate?.() ?? new Date(), decidedAt: data.decidedAt?.toDate?.() ?? null };
-  });
+    return { id: d.id, ...data, store: storeIdOf(data), createdAt: data.createdAt?.toDate?.() ?? new Date(), decidedAt: data.decidedAt?.toDate?.() ?? null };
+  }).filter((c) => !store || c.store === store);
 }
 
 // ============================================================================
@@ -821,6 +1032,7 @@ const REASON_TYPES = {
 async function requestAdjustment({ product, reasonType, qtyDelta, qtyReported, note, uid, name, role }) {
   const needsApproval = REASON_TYPES[reasonType].needsApproval && role !== "manager";
   const base = {
+    store: storeIdOf(product),
     productId: product.id, sku: product.sku, productName: product.name, reasonType,
     qtyDelta, qtyReported, costAtTime: product.cost ?? 0,
     valuationTotal: qtyDelta * (product.cost ?? 0), note,
@@ -868,7 +1080,7 @@ async function rejectAdjustment(adj, manager) {
   });
 }
 
-async function listAdjustments({ status, requestedByUid } = {}) {
+async function listAdjustments({ status, requestedByUid, store } = {}) {
   const clauses = [];
   if (status) clauses.push(where("status", "==", status));
   if (requestedByUid) clauses.push(where("requestedByUid", "==", requestedByUid));
@@ -876,8 +1088,8 @@ async function listAdjustments({ status, requestedByUid } = {}) {
   const snap = await getDocs(q);
   return snap.docs.map((d) => {
     const data = d.data();
-    return { id: d.id, ...data, createdAt: data.createdAt?.toDate?.() ?? new Date(), decidedAt: data.decidedAt?.toDate?.() ?? null };
-  });
+    return { id: d.id, ...data, store: storeIdOf(data), createdAt: data.createdAt?.toDate?.() ?? new Date(), decidedAt: data.decidedAt?.toDate?.() ?? null };
+  }).filter((a) => !store || a.store === store);
 }
 
 // ============================================================================
@@ -885,23 +1097,34 @@ async function listAdjustments({ status, requestedByUid } = {}) {
 // ============================================================================
 const shiftsCol = collection(db, "shifts");
 
-async function getOpenShift(uid) {
+// Each store keeps its own cash drawer, so a cashier opens one shift PER
+// STORE. A shift document's `store` says which drawer it reconciles.
+async function getOpenShifts(uid) {
   const q = query(shiftsCol, where("staffUid", "==", uid), where("status", "==", "open"));
   const snap = await getDocs(q);
-  if (snap.empty) return null;
-  const d = snap.docs[0];
-  const data = d.data();
-  return { id: d.id, ...data, openedAt: data.openedAt?.toDate?.() ?? new Date() };
+  return snap.docs.map((d) => {
+    const data = d.data();
+    return { id: d.id, ...data, store: storeIdOf(data), openedAt: data.openedAt?.toDate?.() ?? new Date() };
+  });
 }
 
-async function openShift({ uid, name, openingCash }) {
-  return addDoc(shiftsCol, { staffUid: uid, staffName: name, openingCash, status: "open", openedAt: serverTimestamp() });
+async function getOpenShift(uid, store = DEFAULT_STORE) {
+  const open = await getOpenShifts(uid);
+  return open.find((s) => s.store === store) ?? null;
 }
 
+async function openShift({ uid, name, openingCash, store = DEFAULT_STORE }) {
+  return addDoc(shiftsCol, { store, staffUid: uid, staffName: name, openingCash, status: "open", openedAt: serverTimestamp() });
+}
+
+// Only this store's cash sales/voids count toward this store's drawer. For a
+// mixed basket, each store's half of the sale carries its own total, so the
+// cashier puts each store's share in its own drawer.
 async function computeExpectedCash(shift) {
+  const store = storeIdOf(shift);
   const [sales, corrections] = await Promise.all([
-    listSales({ from: shift.openedAt, cashierUid: shift.staffUid }),
-    listCorrections({ requestedByUid: shift.staffUid }),
+    listSales({ from: shift.openedAt, cashierUid: shift.staffUid, store }),
+    listCorrections({ requestedByUid: shift.staffUid, store }),
   ]);
   const cashSalesTotal = sales.filter((s) => s.paymentMethod === "Cash").reduce((sum, s) => sum + s.total, 0);
   const cashVoidsTotal = corrections
@@ -919,15 +1142,15 @@ async function closeShift(shift, { actualCash }) {
   return { expectedCash, variance: actualCash - expectedCash };
 }
 
-async function listShifts({ staffUid, max = 50 } = {}) {
+async function listShifts({ staffUid, max = 50, store } = {}) {
   const clauses = [];
   if (staffUid) clauses.push(where("staffUid", "==", staffUid));
   const q = query(shiftsCol, ...clauses, orderBy("openedAt", "desc"), limit(max));
   const snap = await getDocs(q);
   return snap.docs.map((d) => {
     const data = d.data();
-    return { id: d.id, ...data, openedAt: data.openedAt?.toDate?.() ?? new Date(), closedAt: data.closedAt?.toDate?.() ?? null };
-  });
+    return { id: d.id, ...data, store: storeIdOf(data), openedAt: data.openedAt?.toDate?.() ?? new Date(), closedAt: data.closedAt?.toDate?.() ?? null };
+  }).filter((s) => !store || s.store === store);
 }
 
 
@@ -1161,22 +1384,19 @@ function BarcodeScanner({ onDetect, onError }) {
 // ============================================================================
 // component: Receipt
 // ============================================================================
-const RECEIPT_HEADER = {
-  name: "Kirakira Studio", jp: "キラキラ", motto: "Pretty Things for Everyday",
-  addressLines: ["Jl. Kampus Peradaban no 23", "Balun Ijuk - Bangka, Babel 33172"],
-  phone: "+62 857-8831-3235  ",
-};
-
 function formatIDR(n) { return "Rp" + Math.round(n).toLocaleString("id-ID"); }
 
-function ReceiptHeader() {
+// The header is chosen by the SALE's store, not by whichever store is on
+// screen — a Jims sale always prints a Jims receipt.
+function ReceiptHeader({ storeId }) {
+  const h = (STORES[storeId] ?? STORES[DEFAULT_STORE]).receipt;
   return (
     <div className="r-header">
-      <div className="store-name">{RECEIPT_HEADER.name}</div>
-      <div className="jp">{RECEIPT_HEADER.jp}</div>
-      <div className="motto">{RECEIPT_HEADER.motto}</div>
-      {RECEIPT_HEADER.addressLines.map((line) => <div className="address" key={line}>{line}</div>)}
-      <div className="phone">{RECEIPT_HEADER.phone}</div>
+      <div className="store-name">{h.name}</div>
+      {h.jp && <div className="jp">{h.jp}</div>}
+      {h.motto && <div className="motto">{h.motto}</div>}
+      {h.addressLines.map((line) => <div className="address" key={line}>{line}</div>)}
+      {h.phone && <div className="phone">{h.phone}</div>}
     </div>
   );
 }
@@ -1185,6 +1405,8 @@ function ReceiptBody({ sale }) {
   const date = sale.createdAt instanceof Date ? sale.createdAt : new Date(sale.createdAt);
   const hasProductDiscount = sale.productDiscountTotal > 0;
   const txDiscount = sale.transactionDiscount;
+  const footer = (STORES[sale.store] ?? STORES[DEFAULT_STORE]).receipt;
+  const co = sale.checkout; // set when this sale is one half of a mixed basket
   return (
     <>
       <hr />
@@ -1212,7 +1434,18 @@ function ReceiptBody({ sale }) {
       )}
       <div className="r-line" style={{ fontWeight: 700 }}><span>TOTAL</span><span>{formatIDR(sale.total)}</span></div>
       <div className="r-line"><span>Payment</span><span>{sale.paymentMethod}</span></div>
-      {sale.paymentMethod === "Cash" && (
+      {co ? (
+        <>
+          <hr />
+          <div className="r-line"><span>Total semua struk ({co.parts})</span><span>{formatIDR(co.total)}</span></div>
+          {sale.paymentMethod === "Cash" && (
+            <>
+              <div className="r-line"><span>Bayar</span><span>{formatIDR(co.amountReceived)}</span></div>
+              <div className="r-line"><span>Kembali</span><span>{formatIDR(co.changeGiven)}</span></div>
+            </>
+          )}
+        </>
+      ) : sale.paymentMethod === "Cash" && (
         <>
           <div className="r-line"><span>Bayar</span><span>{formatIDR(sale.amountReceived)}</span></div>
           <div className="r-line"><span>Kembali</span><span>{formatIDR(sale.changeGiven)}</span></div>
@@ -1220,23 +1453,16 @@ function ReceiptBody({ sale }) {
       )}
       <hr />
       <div style={{ textAlign: "center", marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-        <div>Thank you for shopping with us! ✦</div>
+        <div>{footer.thanks}</div>
         <div style={{ fontSize: "0.85em" }}>Love your new items?<br/>Snap & share them with us!</div>
-        <div style={{ fontWeight: 700 }}>IG: @kirakirastudio_bangka</div>
+        <div style={{ fontWeight: 700 }}>{footer.social}</div>
       </div>
     </>
   );
 }
 
 function ReceiptPreview({ sale }) {
-  return <div className="receipt-preview"><ReceiptHeader /><ReceiptBody sale={sale} /></div>;
-}
-function ReceiptPrintable({ sale }) {
-  return (
-    <div className="receipt-print print-only" id="receipt-printable">
-      <ReceiptHeader /><ReceiptBody sale={sale} />
-    </div>
-  );
+  return <div className="receipt-preview"><ReceiptHeader storeId={sale.store} /><ReceiptBody sale={sale} /></div>;
 }
 
 // ============================================================================
@@ -1262,9 +1488,8 @@ function DateRangeFilter({ preset, onPresetChange, custom, onCustomChange }) {
 // ============================================================================
 // component: ProductForm
 // ============================================================================
-const CATEGORIES = ["Stationery", "Apparel", "Accessories", "Homeware", "Bags", "Plush & Toys", "Other"];
-
-function ProductForm({ initial, onSave, onClose, onDuplicate }) {
+function ProductForm({ initial, onSave, onClose, onDuplicate, storeId = DEFAULT_STORE }) {
+  const CATEGORIES = STORES[storeId].categories;
   const [form, setForm] = useState({
     sku: initial?.sku ?? "", name: initial?.name ?? "", category: initial?.category ?? CATEGORIES[0],
     price: initial?.price ?? "", cost: initial?.cost ?? "", stock: initial?.stock ?? "",
@@ -1315,7 +1540,7 @@ function ProductForm({ initial, onSave, onClose, onDuplicate }) {
           <div className="field">
             <label>SKU / Barcode value</label>
             <input className="mono" value={initial ? form.sku : ""} onChange={() => {}}
-              placeholder={initial ? "" : "Auto-generated (e.g., KRK-001)"} disabled={true} />
+              placeholder={initial ? "" : `Auto-generated (e.g., ${STORES[storeId].skuPrefix}-001)`} disabled={true} />
             {!initial && <div style={{ fontSize: 12, color: "var(--ink-faint)", marginTop: 2 }}>SKU will be generated automatically upon saving.</div>}
           </div>
           <div className="field">
@@ -1326,7 +1551,7 @@ function ProductForm({ initial, onSave, onClose, onDuplicate }) {
             <div className="field">
               <label>Category</label>
               <select value={form.category} onChange={(ev) => update("category", ev.target.value)}>
-                {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+                {[...new Set([...CATEGORIES, form.category])].map((c) => <option key={c}>{c}</option>)}
               </select>
             </div>
             <div className="field">
@@ -1414,6 +1639,7 @@ const VOID_LOOKBACK_DAYS = 14;
 
 function VoidSalePanel() {
   const { user, profile, isManager } = useAuth();
+  const { activeStore } = useStore();
   const [sales, setSales] = useState([]);
   const [corrections, setCorrections] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1428,8 +1654,8 @@ function VoidSalePanel() {
     try {
       const from = new Date(); from.setDate(from.getDate() - VOID_LOOKBACK_DAYS);
       const [s, c] = await Promise.all([
-        listSales(isManager ? { from } : { from, cashierUid: user.uid }),
-        isManager ? listCorrections({}) : listCorrections({ requestedByUid: user.uid }),
+        listSales(isManager ? { from, store: activeStore } : { from, cashierUid: user.uid, store: activeStore }),
+        isManager ? listCorrections({ store: activeStore }) : listCorrections({ requestedByUid: user.uid, store: activeStore }),
       ]);
       setSales(s); setCorrections(c);
     } catch (err) {
@@ -1599,6 +1825,7 @@ function VoidSalePanel() {
 // ============================================================================
 function StockAdjustmentPanel() {
   const { user, profile, isManager } = useAuth();
+  const { activeStore } = useStore();
   const [products, setProducts] = useState([]);
   const [adjustments, setAdjustments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1615,8 +1842,8 @@ function StockAdjustmentPanel() {
     setLoading(true);
     try {
       const [p, a] = await Promise.all([
-        listProducts(),
-        isManager ? listAdjustments({}) : listAdjustments({ requestedByUid: user.uid }),
+        listProducts(activeStore),
+        isManager ? listAdjustments({ store: activeStore }) : listAdjustments({ requestedByUid: user.uid, store: activeStore }),
       ]);
       setProducts(p); setAdjustments(a);
     } catch (err) {
@@ -1823,21 +2050,23 @@ const MANAGER_NAV_ITEMS = [
 
 function Layout({ children }) {
   const { profile, isManager, logout } = useAuth();
+  const { store, activeStore, setActiveStore, userStores } = useStore();
   const items = isManager ? MANAGER_NAV_ITEMS : STAFF_NAV_ITEMS;
+  const multi = userStores.length > 1;
+  const nextStore = userStores[(userStores.indexOf(activeStore) + 1) % userStores.length];
 
   return (
      <div className="app-shell">
       <aside className="sidebar no-print">
-        {/* --- DESKTOP LOGO --- */}
         <div className="sidebar-brand" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <img src="logo.png" alt="Kirakira Logo" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
+          <img className="brand-logo" src={store.logo} alt={`${store.name} logo`} style={{ width: 40, height: 40 }} />
           <div>
-            <h1>Kirakira</h1>
-            <div className="jp">キラキラ Studio</div>
+            <h1>{store.short}</h1>
+            <div className="jp">{store.tagline}</div>
           </div>
         </div>
-        {/* -------------------- */}
-         
+        <StoreSwitcher />
+
         <nav className="sidebar-nav">
           {items.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end}>{item.icon} {item.full}</NavLink>
@@ -1853,14 +2082,20 @@ function Layout({ children }) {
       </aside>
 
       <header className="mobile-topbar no-print">
-        {/* --- MOBILE LOGO --- */}
         <div className="mobile-topbar-brand">
-          <img src="logo.png" alt="Kirakira Logo" style={{ width: 24, height: 24, borderRadius: "50%", objectFit: "cover", marginRight: 8 }} />
-          Kirakira
+          <img className="brand-logo" src={store.logo} alt={`${store.name} logo`} style={{ width: 28, height: 28, marginRight: 8 }} />
+          {store.short}
           <span className={`role-badge ${isManager ? "manager" : "staff"}`} style={{ marginLeft: 8 }}>{isManager ? "Manager" : "Staff"}</span>
         </div>
-        {/* ------------------- */}
-        <button className="icon-btn" onClick={logout} aria-label="Sign out">⎋</button>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          {multi && (
+            <button className="btn btn-secondary btn-sm" style={{ borderRadius: 999, gap: 6, paddingLeft: 8 }}
+              onClick={() => setActiveStore(nextStore)} aria-label={`Switch to ${STORES[nextStore].name}`}>
+              <img className="brand-logo" src={STORES[nextStore].logo} alt="" style={{ width: 20, height: 20 }} />⇄
+            </button>
+          )}
+          <button className="icon-btn" onClick={logout} aria-label="Sign out">⎋</button>
+        </div>
       </header>
 
       <main className="main-content">{children}</main>
@@ -1900,9 +2135,19 @@ function Login() {
   return (
     <div className="login-screen">
       <div className="login-card">
-        <h1>Kirakira Studio</h1>
-        <div className="jp">キラキラ</div>
-        <div className="motto">Pretty Things for Everyday</div>
+        <div className="portal-brands">
+          {STORE_IDS.map((id, i) => (
+            <React.Fragment key={id}>
+              {i > 0 && <span className="portal-x">×</span>}
+              <div className="portal-brand">
+                <img className="brand-logo" src={STORES[id].logo} alt="" />
+                <span>{STORES[id].name}</span>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+        <h1>Store Portal</h1>
+        <div className="motto" style={{ marginTop: 6 }}>One sign-in for both stores. You'll land in the store(s) your account belongs to.</div>
         <form onSubmit={handleSubmit}>
           <div className="field">
             <label htmlFor="email">Email</label>
@@ -1940,6 +2185,9 @@ const CASH_QUICK_BUMPS = [0, 5000, 10000, 20000, 50000];
 
 function POS() {
   const { user, profile, isManager } = useAuth();
+  const { userStores, setActiveStore } = useStore();
+  const storesKey = userStores.join(",");
+  const multiStore = userStores.length > 1;
   const [scanning, setScanning] = useState(false);
   const [manualCode, setManualCode] = useState("");
   const [cart, setCart] = useState([]);
@@ -1947,7 +2195,7 @@ function POS() {
   const [paymentMethod, setPaymentMethod] = useState("Cash");
   const [amountReceivedInput, setAmountReceivedInput] = useState("");
   const [checkingOut, setCheckingOut] = useState(false);
-  const [lastSale, setLastSale] = useState(null);
+  const [lastSales, setLastSales] = useState(null); // receipts of the last checkout (one per store)
   const [allProducts, setAllProducts] = useState([]);
   const [suggestOpen, setSuggestOpen] = useState(false);
 
@@ -1965,10 +2213,9 @@ function POS() {
   const [reprintSales, setReprintSales] = useState([]);
   const [reprintLoading, setReprintLoading] = useState(false);
   const [reprintSearch, setReprintSearch] = useState("");
-  const [reprintSale, setReprintSale] = useState(null);
-  const [shiftReminder, setShiftReminder] = useState(false);
+  const [shiftReminder, setShiftReminder] = useState([]); // store ids with no open shift
 
-  const [previewSale, setPreviewSale] = useState(null);
+  const [previewSales, setPreviewSales] = useState(null); // array of sales to print
   const [isPrinting, setIsPrinting] = useState(false);
 
   useEffect(() => {
@@ -1979,16 +2226,14 @@ function POS() {
     const checkShift = async () => {
       const nextReminderStr = sessionStorage.getItem("nextShiftReminder");
       const now = Date.now();
-      
+
       // Jika belum ada jadwal snooze, atau waktu sekarang sudah melewati batas snooze 30 menit
       if (!nextReminderStr || now >= Number(nextReminderStr)) {
-        const openShift = await getOpenShift(user.uid);
-        if (!openShift) {
-          setShiftReminder(true);
-        } else {
-          // Jika shift ternyata sudah dibuka, hapus jadwal reminder selamanya untuk sesi ini
-          sessionStorage.removeItem("nextShiftReminder");
-        }
+        // Tiap toko punya laci kas sendiri -> cek shift untuk setiap toko yang bisa diakses kasir ini
+        const open = await getOpenShifts(user.uid);
+        const missing = userStores.filter((id) => !open.some((s) => s.store === id));
+        setShiftReminder(missing);
+        if (missing.length === 0) sessionStorage.removeItem("nextShiftReminder");
       }
     };
 
@@ -1996,17 +2241,17 @@ function POS() {
     intervalId = setInterval(checkShift, 60000); // Cek ulang setiap 1 menit
 
     return () => clearInterval(intervalId);
-  }, [user.uid, isManager]);
+  }, [user.uid, isManager, storesKey]);
 
   // Fungsi untuk menunda (snooze) popup selama 30 menit
   function snoozeReminder() {
     const nextTime = Date.now() + 30 * 60 * 1000; // Waktu sekarang + 30 menit (dalam milidetik)
     sessionStorage.setItem("nextShiftReminder", nextTime.toString());
-    setShiftReminder(false);
+    setShiftReminder([]);
   }
    
   useEffect(() => {
-    listProducts().then(setAllProducts).catch(() => {});
+    listProducts(userStores).then(setAllProducts).catch(() => {});
     getSettings().then((s) => setMaxStaffDiscount(s.staffMaxDiscountPercent)).catch(() => {});
   }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2200); return () => clearTimeout(t); }, [toast]);
@@ -2028,7 +2273,12 @@ function POS() {
   const canCheckoutDiscount = !needsApproval || !!approval;
 
   const total = afterProductDiscount - transactionDiscountAmount;
-  const amountReceived = paymentMethod === "Cash" ? (Number(amountReceivedInput) || 0) : total;
+  // Blank cash field = customer paid the exact amount.
+  const amountReceived = paymentMethod === "Cash" && amountReceivedInput !== "" ? (Number(amountReceivedInput) || 0) : total;
+
+  // Which stores are represented in this basket (in a stable order).
+  const cartStores = useMemo(() => STORE_IDS.filter((id) => cart.some((it) => it.store === id)), [cart]);
+  const isMixed = cartStores.length > 1;
   const changeGiven = paymentMethod === "Cash" ? Math.max(0, amountReceived - total) : 0;
   const cashShort = paymentMethod === "Cash" && amountReceivedInput !== "" && amountReceived < total;
 
@@ -2036,6 +2286,11 @@ function POS() {
     if (!sku) return;
     const product = await findProductBySku(sku.trim());
     if (!product) { setToast(`No product found for SKU "${sku}"`); return; }
+    // The barcode itself tells us the store — no account switching needed.
+    if (!userStores.includes(product.store)) {
+      setToast(`${product.name} belongs to ${STORES[product.store].name} — your account can't sell for that store.`);
+      return;
+    }
     addToCart(product);
   }
 
@@ -2049,11 +2304,11 @@ function POS() {
       }
       if (product.stock <= 0) { setToast(`${product.name} is out of stock`); return prev; }
       return [...prev, {
-        productId: product.id, sku: product.sku, name: product.name,
+        productId: product.id, sku: product.sku, name: product.name, store: storeIdOf(product),
         listPrice: product.price, unitPrice, cost: product.cost ?? 0, qty: 1, stock: product.stock,
       }];
     });
-    setToast(`Added ${product.name}`);
+    setToast(multiStore ? `Added ${product.name} · ${STORES[storeIdOf(product)].short}` : `Added ${product.name}`);
   }
 
   function changeQty(productId, delta) {
@@ -2084,36 +2339,57 @@ function POS() {
     if (cashShort) { setToast("Amount received is less than the total."); return; }
     setCheckingOut(true);
     try {
-      const transactionDiscount = transactionDiscountAmount > 0
-        ? { type: discountType, value: Number(discountValue) || 0, amount: transactionDiscountAmount } : null;
-      const items = cart.map(({ productId, sku, name, listPrice, unitPrice, cost, qty }) => ({ productId, sku, name, listPrice, unitPrice, cost, qty }));
-      const { receiptNo } = await createSale({
-        items, subtotal, productDiscountTotal, transactionDiscount, total,
-        paymentMethod, amountReceived, changeGiven, discountApproval: approval,
-        cashierUid: user.uid, cashierName: profile?.name ?? user.email,
-      });
-      const sale = {
-        receiptNo, items, subtotal, productDiscountTotal, transactionDiscount, total,
-        paymentMethod, amountReceived, changeGiven, discountApproval: approval,
-        cashierName: profile?.name ?? user.email, createdAt: new Date(),
-      };
-      setLastSale(sale); setCart([]); resetDiscount(); setAmountReceivedInput("");
-      setAllProducts((prev) => prev.map((p) => {
-        const line = sale.items.find((it) => it.productId === p.id);
-        return line ? { ...p, stock: p.stock - line.qty } : p;
-      }));
-      setAllProducts((prev) => prev.map((p) => {
-        const line = sale.items.find((it) => it.productId === p.id);
-        return line ? { ...p, stock: p.stock - line.qty } : p;
-      }));
-      
-      // Buka pop-up preview alih-alih langsung mencetak
-      setPreviewSale(sale);
+      // Split the basket per store. The customer pays once; each store gets
+      // its own sale record + receipt. A transaction-level discount is shared
+      // out in proportion to each store's part of the basket.
+      const checkoutId = isMixed ? `CO${Date.now().toString(36).toUpperCase()}` : null;
+      let discountLeft = transactionDiscountAmount;
 
-    } catch (err) { 
-      setToast(err.message ?? "Checkout failed"); 
-    } finally { 
-      setCheckingOut(false); 
+      const salesPayload = cartStores.map((storeId, idx) => {
+        const lines = cart.filter((it) => it.store === storeId);
+        const gSubtotal = lines.reduce((s, it) => s + it.listPrice * it.qty, 0);
+        const gProductDiscount = lines.reduce((s, it) => s + (it.listPrice - it.unitPrice) * it.qty, 0);
+        const gAfter = gSubtotal - gProductDiscount;
+
+        const isLast = idx === cartStores.length - 1;
+        let share = 0;
+        if (transactionDiscountAmount > 0 && afterProductDiscount > 0) {
+          share = isLast ? discountLeft : Math.round(transactionDiscountAmount * (gAfter / afterProductDiscount));
+          share = Math.max(0, Math.min(share, discountLeft, gAfter));
+        }
+        discountLeft -= share;
+        const gTotal = gAfter - share;
+
+        return {
+          store: storeId,
+          items: lines.map(({ productId, sku, name, listPrice, unitPrice, cost, qty }) => ({ productId, sku, name, listPrice, unitPrice, cost, qty })),
+          subtotal: gSubtotal, productDiscountTotal: gProductDiscount,
+          transactionDiscount: share > 0 ? { type: discountType, value: Number(discountValue) || 0, amount: share } : null,
+          total: gTotal, paymentMethod,
+          // In a mixed basket each store's record holds exactly its own money;
+          // the cash handed over / change for the whole basket lives in `checkout`.
+          amountReceived: isMixed ? gTotal : amountReceived,
+          changeGiven: isMixed ? 0 : changeGiven,
+          discountApproval: approval,
+          checkout: isMixed ? { id: checkoutId, total, amountReceived, changeGiven, parts: cartStores.length } : null,
+        };
+      });
+
+      const cashierName = profile?.name ?? user.email;
+      const written = await createCheckout({ sales: salesPayload, cashierUid: user.uid, cashierName });
+      const completed = salesPayload.map((s, i) => ({ ...s, ...written[i], cashierName, createdAt: new Date() }));
+
+      setLastSales(completed); setCart([]); resetDiscount(); setAmountReceivedInput("");
+      const soldQty = new Map(completed.flatMap((s) => s.items).map((it) => [it.productId, it.qty]));
+      setAllProducts((prev) => prev.map((p) => soldQty.has(p.id) ? { ...p, stock: p.stock - soldQty.get(p.id) } : p));
+
+      // Buka pop-up preview alih-alih langsung mencetak
+      setPreviewSales(completed);
+
+    } catch (err) {
+      setToast(err.message ?? "Checkout failed");
+    } finally {
+      setCheckingOut(false);
     }
   }
 
@@ -2122,12 +2398,15 @@ function POS() {
     if (!reprintOpen && reprintSales.length === 0) {
       setReprintLoading(true);
       const from = new Date(); from.setDate(from.getDate() - 30);
-      const s = await listSales(isManager ? { from } : { from, cashierUid: user.uid });
-      setReprintSales(s); setReprintLoading(false);
+      try {
+        const s = await listSales(isManager ? { from, store: userStores } : { from, cashierUid: user.uid, store: userStores });
+        setReprintSales(s);
+      } catch (err) { setToast(err.message ?? "Could not load past sales."); }
+      setReprintLoading(false);
     }
   }
    function printReprint(sale) { 
-    setPreviewSale(sale);
+    setPreviewSales([sale]);
     setReprintOpen(false); // Close the search list so the screen isn't cluttered
   }
      
@@ -2142,7 +2421,11 @@ function POS() {
       <div className="page-header no-print">
         <div>
           <h2>Point of Sale</h2>
-          <div className="subtitle">Scan a barcode or search by name / SKU to build a sale.</div>
+          <div className="subtitle">
+            {multiStore
+              ? "Scan or search any item — the app knows which store it belongs to and splits the receipts for you."
+              : "Scan a barcode or search by name / SKU to build a sale."}
+          </div>
         </div>
         <button className="btn btn-outline btn-sm" onClick={openReprint}>🔎 {reprintOpen ? "Hide" : "Reprint a past receipt"}</button>
       </div>
@@ -2160,7 +2443,7 @@ function POS() {
               <tbody>
                 {filteredReprintSales.slice(0, 20).map((s) => (
                   <tr key={s.id}>
-                    <td className="mono">{s.receiptNo}</td>
+                    <td className="mono">{s.receiptNo}{multiStore && <StoreChip storeId={s.store} style={{ marginLeft: 8 }} />}</td>
                     <td>{s.createdAt.toLocaleString("id-ID")}</td>
                     <td className="mono">{formatIDR(s.total)}</td>
                     <td><button className="btn btn-secondary btn-sm" onClick={() => printReprint(s)}>Print</button></td>
@@ -2193,7 +2476,7 @@ function POS() {
                   {suggestions.map((p) => (
                     <div key={p.id} style={{ padding: "8px 10px", cursor: "pointer", borderRadius: 8, display: "flex", justifyContent: "space-between" }}
                       onMouseDown={() => { addToCart(p); setManualCode(""); setSuggestOpen(false); }}>
-                      <span>{p.name}</span>
+                      <span>{p.name}{multiStore && <StoreChip storeId={p.store} style={{ marginLeft: 8 }} />}</span>
                       <span className="mono" style={{ color: "var(--ink-faint)" }}>{p.sku}</span>
                     </div>
                   ))}
@@ -2212,7 +2495,7 @@ function POS() {
               {cart.map((it) => (
                 <div className="cart-line" key={it.productId}>
                   <div className="info">
-                    <div className="name">{it.name}</div>
+                    <div className="name">{it.name}{multiStore && <StoreChip storeId={it.store} style={{ marginLeft: 8 }} />}</div>
                     <div className="sku">
                       {it.sku} · {formatIDR(it.unitPrice)}
                       {it.unitPrice < it.listPrice && <span style={{ textDecoration: "line-through", marginLeft: 6 }}>{formatIDR(it.listPrice)}</span>}
@@ -2271,6 +2554,20 @@ function POS() {
                 <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 8, borderTop: "2px dashed var(--border)", marginTop: 4 }}>
                   <span>Total</span><span className="amount">{formatIDR(total)}</span>
                 </div>
+                {isMixed && (
+                  <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 6, display: "flex", flexDirection: "column", gap: 4 }}>
+                    <div>This basket has items from {cartStores.length} stores — one payment, one receipt per store:</div>
+                    {cartStores.map((id) => {
+                      const part = cart.filter((it) => it.store === id).reduce((s, it) => s + it.unitPrice * it.qty, 0);
+                      return (
+                        <div key={id} style={{ display: "flex", justifyContent: "space-between" }}>
+                          <StoreChip storeId={id} />
+                          <span className="mono">{formatIDR(part)}{transactionDiscountAmount > 0 ? " before discount" : ""}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="field" style={{ marginTop: 16 }}>
@@ -2303,7 +2600,7 @@ function POS() {
               )}
 
               <button className="btn btn-primary btn-block" disabled={checkingOut || !canCheckoutDiscount || cashShort} onClick={handleCheckout}>
-                {checkingOut ? "Processing…" : "Checkout & Print Receipt"}
+                {checkingOut ? "Processing…" : isMixed ? `Checkout & Print ${cartStores.length} Receipts` : "Checkout & Print Receipt"}
               </button>
             </div>
           )}
@@ -2311,22 +2608,22 @@ function POS() {
 
         <div className="card">
           <div className="card-title">Receipt preview</div>
-          {lastSale ? (
+          {lastSales ? (
             <>
-              <ReceiptPreview sale={lastSale} />
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start", overflowX: "auto" }}>
+                {lastSales.map((s) => <ReceiptPreview key={s.receiptNo} sale={s} />)}
+              </div>
               <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-               <button className="btn btn-secondary" style={{ flex: 1 }} onClick={() => setPreviewSale(lastSale)}>
+               <button className="btn btn-secondary" style={{ flex: 1 }} onClick={() => setPreviewSales(lastSales)}>
                   🖨️ Print again
                 </button>
-                <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setLastSale(null)}>+ New sale</button>
+                <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => setLastSales(null)}>+ New sale</button>
               </div>
             </>
           ) : <div className="empty-state">The last completed sale will preview here.</div>}
         </div>
       </div>
 
-      {lastSale && <ReceiptPrintable sale={lastSale} />}
-      {reprintSale && <ReceiptPrintable sale={reprintSale} />}
       {toast && <div className="toast no-print">{toast}</div>}
 
       {approvalModalOpen && (
@@ -2357,7 +2654,7 @@ function POS() {
       )}
 
        {/* POPUP REMINDER SHIFT */}
-      {shiftReminder && (
+      {shiftReminder.length > 0 && (
         <div className="modal-overlay no-print">
           <div className="modal" style={{ maxWidth: 420, textAlign: "center" }}>
             <div style={{ fontSize: 40, marginBottom: 10 }}>💰</div>
@@ -2365,60 +2662,71 @@ function POS() {
             <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: "10px 0 24px", lineHeight: 1.4 }}>
               It looks like you haven't opened your cash shift today. Please ensure you count and record your starting cash float before serving customers.
             </p>
+            {multiStore && (
+              <p style={{ fontSize: 13, margin: "-12px 0 20px" }}>
+                No open shift for: {shiftReminder.map((id) => <StoreChip key={id} storeId={id} style={{ marginLeft: 6 }} />)}
+              </p>
+            )}
             <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
               <button className="btn btn-secondary" onClick={snoozeReminder}>I Understand (Remind in 30 min)</button>
-              <NavLink to="/shift" className="btn btn-primary" onClick={() => setShiftReminder(false)}>Open Shift Now</NavLink>
+              <NavLink to="/shift" className="btn btn-primary" onClick={() => { setActiveStore(shiftReminder[0]); setShiftReminder([]); }}>Open Shift Now</NavLink>
             </div>
           </div>
         </div>
       )}
 
-   {/* PRINT PREVIEW MODAL */}
-      {previewSale && (
-        <div className="modal-overlay no-print" onMouseDown={(ev) => ev.target === ev.currentTarget && setPreviewSale(null)}>
+   {/* PRINT PREVIEW MODAL — one receipt per store in the checkout */}
+      {previewSales && (
+        <div className="modal-overlay no-print" onMouseDown={(ev) => ev.target === ev.currentTarget && !isPrinting && setPreviewSales(null)}>
           <div className="modal" style={{ maxWidth: 400 }}>
             <div className="modal-header">
-              <h3>Print Preview</h3>
-              <button className="icon-btn" onClick={() => setPreviewSale(null)}>✕</button>
-            </div>
-            
-            {/* The visible preview on screen */}
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: 24, maxHeight: "50vh", overflowY: "auto", background: "var(--surface-sunken)", padding: "16px", borderRadius: "var(--radius-sm)" }}>
-              <ReceiptPreview sale={previewSale} />
+              <h3>Print Preview{previewSales.length > 1 ? ` (${previewSales.length} receipts)` : ""}</h3>
+              <button className="icon-btn" onClick={() => setPreviewSales(null)}>✕</button>
             </div>
 
-            {/* The hidden element that html2canvas will turn into a bitmap */}
-            <div className="receipt-print print-only" id="preview-printable">
-              <ReceiptHeader /><ReceiptBody sale={previewSale} />
+            {/* The visible preview on screen */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, marginBottom: 24, maxHeight: "50vh", overflowY: "auto", background: "var(--surface-sunken)", padding: "16px", borderRadius: "var(--radius-sm)" }}>
+              {previewSales.map((s) => <ReceiptPreview key={s.receiptNo} sale={s} />)}
             </div>
+
+            {/* The hidden elements that html2canvas will turn into bitmaps */}
+            {previewSales.map((s, i) => (
+              <div className="receipt-print print-only" id={`preview-printable-${i}`} key={s.receiptNo}>
+                <ReceiptHeader storeId={s.store} /><ReceiptBody sale={s} />
+              </div>
+            ))}
 
             <div style={{ display: "flex", gap: 10 }}>
-              <button className="btn btn-secondary" style={{ flex: 1 }} onClick={() => setPreviewSale(null)}>
+              <button className="btn btn-secondary" style={{ flex: 1 }} onClick={() => setPreviewSales(null)}>
                 Cancel
               </button>
-              <button 
-                className="btn btn-primary" 
-                style={{ flex: 1 }} 
+              <button
+                className="btn btn-primary"
+                style={{ flex: 1 }}
                 disabled={isPrinting}
                 onClick={async () => {
                   setIsPrinting(true);
-                  try { 
-                    await printElementViaBluetooth('preview-printable'); 
-                    setPreviewSale(null); // Close the modal upon success
-                  } catch (e) { 
-                    setToast("Print failed: " + e.message); 
+                  try {
+                    for (let i = 0; i < previewSales.length; i++) {
+                      await printElementViaBluetooth(`preview-printable-${i}`);
+                      // Jeda antar struk supaya buffer printer sempat kosong (dan kasir sempat menyobek kertas)
+                      if (i < previewSales.length - 1) await new Promise((r) => setTimeout(r, 2500));
+                    }
+                    setPreviewSales(null); // Close the modal upon success
+                  } catch (e) {
+                    setToast("Print failed: " + e.message);
                   } finally {
                     setIsPrinting(false);
                   }
                 }}
               >
-                {isPrinting ? "Printing..." : "🖨️ Print Receipt"}
+                {isPrinting ? "Printing..." : previewSales.length > 1 ? `🖨️ Print ${previewSales.length} Receipts` : "🖨️ Print Receipt"}
               </button>
             </div>
           </div>
         </div>
       )}
-   
+
     </div>
   );
 }
@@ -2428,6 +2736,7 @@ function POS() {
 // ============================================================================
 function Inventory() {
   const { user, profile, isManager } = useAuth();
+  const { activeStore, store } = useStore();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -2437,7 +2746,7 @@ function Inventory() {
 
   async function refresh() {
     setLoading(true);
-    try { setProducts(await listProducts()); } finally { setLoading(false); }
+    try { setProducts(await listProducts(activeStore)); } finally { setLoading(false); }
   }
   useEffect(() => { refresh(); }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2000); return () => clearTimeout(t); }, [toast]);
@@ -2473,7 +2782,7 @@ function Inventory() {
       await updateProduct(editing.id, data, { uid: user.uid, name: profile?.name ?? user.email });
       setToast("Product updated");
     } else {
-      await createProduct(data);
+      await createProduct(data, activeStore);
       setToast("Product added");
     }
     setEditing(null); refresh();
@@ -2487,7 +2796,7 @@ function Inventory() {
   return (
     <div>
       <div className="page-header">
-        <div><h2>Inventory</h2><div className="subtitle">{products.length} products tracked</div></div>
+        <div><h2>Inventory</h2><div className="subtitle">{store.name} · {products.length} products tracked</div></div>
         {isManager && <button className="btn btn-primary" onClick={() => setEditing({})}>+ Add product</button>}
       </div>
 
@@ -2536,7 +2845,7 @@ function Inventory() {
           </thead>
           <tbody>
             {loading && <tr><td colSpan={7} style={{ textAlign: "center", padding: 32, color: "var(--ink-soft)" }}>Loading inventory…</td></tr>}
-            {!loading && filtered.length === 0 && <tr><td colSpan={7}><div className="empty-state">No products match your search.</div></td></tr>}
+            {!loading && filtered.length === 0 && <tr><td colSpan={7}><div className="empty-state">{products.length === 0 ? `No products yet for ${store.name}.${isManager ? " Use “+ Add product” to start — SKUs are generated as " + store.skuPrefix + "-000, " + store.skuPrefix + "-001, …" : ""}` : "No products match your search."}</div></td></tr>}
             {filtered.map((p) => {
               const status = stockStatus(p);
               const { isDiscounted, unitPrice } = getEffectivePrice(p);
@@ -2571,7 +2880,7 @@ function Inventory() {
       </div>
 
       {editing !== null && (
-        <ProductForm initial={editing.id ? editing : null} onSave={handleSave} onClose={() => setEditing(null)} onDuplicate={(existing) => setEditing(existing)} />
+        <ProductForm storeId={activeStore} initial={editing.id ? editing : null} onSave={handleSave} onClose={() => setEditing(null)} onDuplicate={(existing) => setEditing(existing)} />
       )}
       {toast && <div className="toast">{toast}</div>}
     </div>
@@ -2582,11 +2891,12 @@ function Inventory() {
 // page: Labels
 // ============================================================================
 function Labels() {
+  const { activeStore, store } = useStore();
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [qty, setQty] = useState({});
 
-  useEffect(() => { listProducts().then(setProducts); }, []);
+  useEffect(() => { listProducts(activeStore).then(setProducts); }, []);
 
   const filtered = products.filter((p) => !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase()));
   function setLineQty(id, value) { setQty((q) => ({ ...q, [id]: Math.max(0, Number(value) || 0) })); }
@@ -2598,7 +2908,7 @@ function Labels() {
       <div className="page-header no-print">
         <div>
           <h2>Print Labels</h2>
-          <div className="subtitle">Small barcode labels sized for item tags (36mm × 18mm by default).</div>
+          <div className="subtitle">{store.name} · small barcode labels sized for item tags (36mm × 18mm by default).</div>
         </div>
          <button className="btn btn-primary" disabled={printQueue.length === 0} 
           onClick={async () => {
@@ -2695,6 +3005,7 @@ function Adjustments() {
 // ============================================================================
 function Shift() {
   const { user, profile, isManager } = useAuth();
+  const { activeStore, store, userStores } = useStore();
   const [shift, setShift] = useState(undefined);
   const [openingCash, setOpeningCash] = useState("");
   const [actualCash, setActualCash] = useState("");
@@ -2706,10 +3017,10 @@ function Shift() {
 
   async function refresh() {
     try {
-      const s = await getOpenShift(user.uid);
+      const s = await getOpenShift(user.uid, activeStore);
       setShift(s);
       if (s) setLive(await computeExpectedCash(s));
-      setHistory(isManager ? await listShifts({}) : await listShifts({ staffUid: user.uid }));
+      setHistory(isManager ? await listShifts({ store: activeStore }) : await listShifts({ staffUid: user.uid, store: activeStore }));
     } catch (err) {
       setShift(null);
       setToast(err.message ?? "Could not load shift data. Check your Firestore rules & indexes.");
@@ -2720,7 +3031,7 @@ function Shift() {
 
   async function handleOpen(ev) {
     ev.preventDefault();
-    await openShift({ uid: user.uid, name: profile?.name ?? user.email, openingCash: Number(openingCash) || 0 });
+    await openShift({ uid: user.uid, name: profile?.name ?? user.email, openingCash: Number(openingCash) || 0, store: activeStore });
     setOpeningCash(""); setToast("Shift opened"); refresh();
   }
 
@@ -2737,12 +3048,18 @@ function Shift() {
   return (
     <div>
       <div className="page-header">
-        <div><h2>Cash Shift</h2><div className="subtitle">Track a starting cash float and reconcile it at the end of your shift.</div></div>
+        <div>
+          <h2>Cash Shift</h2>
+          <div className="subtitle">
+            {store.name} cash drawer — track a starting float and reconcile it at the end of your shift.
+            {userStores.length > 1 ? " Each store has its own drawer and its own shift; switch store to open the other one." : ""}
+          </div>
+        </div>
       </div>
 
       {!shift ? (
         <div className="card" style={{ maxWidth: 420, marginBottom: 24 }}>
-          <div className="card-title">Open a shift</div>
+          <div className="card-title">Open a shift — {store.short}</div>
           <form onSubmit={handleOpen}>
             <div className="field"><label>Starting cash in drawer</label><NumberInput value={openingCash} onChange={setOpeningCash} placeholder="0" /></div>
             <button className="btn btn-primary btn-block" type="submit">Open shift</button>
@@ -2842,6 +3159,7 @@ function SimpleBarChart({ data }) {
 // page: AnalyticsManager
 // ============================================================================
 function AnalyticsManager() {
+  const { activeStore, store } = useStore();
   const [preset, setPreset] = useState("30 days");
   const [custom, setCustom] = useState({});
   const [category, setCategory] = useState("All");
@@ -2857,8 +3175,8 @@ function AnalyticsManager() {
      const { from, to } = resolveRange(preset, custom);
      setLoading(true);
      Promise.all([
-       listSales({ from, to }), listProducts(),
-       listCorrections({ status: "approved" }), listAdjustments({ status: "approved" }),
+       listSales({ from, to, store: activeStore }), listProducts(activeStore),
+       listCorrections({ status: "approved", store: activeStore }), listAdjustments({ status: "approved", store: activeStore }),
      ]).then(([s, p, c, a]) => {
        const inRange = (d) => (!from || d >= from) && (!to || d <= to);
        setSales(s); setProducts(p);
@@ -2927,7 +3245,7 @@ function AnalyticsManager() {
   return (
     <div>
       <div className="page-header">
-        <div><h2>Analytics — Manager</h2><div className="subtitle">Store-wide performance, filterable by period, category, and staff</div></div>
+        <div><h2>Analytics — Manager</h2><div className="subtitle">{store.name} only — filterable by period, category, and staff</div></div>
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>
@@ -3079,9 +3397,156 @@ function computePaymentBreakdown(sales) {
 }
 
 // ============================================================================
+// component: TeamCard — managers create staff/manager logins and choose which
+// store(s) each account may work in. The new login is created through a
+// short-lived secondary Firebase App so the manager stays signed in.
+// ============================================================================
+function TeamCard() {
+  const { user } = useAuth();
+  const { userStores } = useStore();
+  const blank = { name: "", email: "", password: "", role: "staff", stores: [...userStores] };
+  const [members, setMembers] = useState(null);
+  const [listError, setListError] = useState("");
+  const [form, setForm] = useState(blank);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState(null); // { ok, text }
+
+  async function refresh() {
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      setMembers(snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "")));
+      setListError("");
+    } catch (err) {
+      setMembers([]);
+      setListError("Could not list accounts (your Firestore rules don't let managers read the users collection).");
+    }
+  }
+  useEffect(() => { refresh(); }, []);
+
+  function toggleFormStore(id) {
+    setForm((f) => ({ ...f, stores: f.stores.includes(id) ? f.stores.filter((s) => s !== id) : [...f.stores, id] }));
+  }
+
+  async function handleCreate(ev) {
+    ev.preventDefault();
+    if (form.stores.length === 0) { setMessage({ ok: false, text: "Pick at least one store." }); return; }
+    if (form.password.length < 6) { setMessage({ ok: false, text: "Password must be at least 6 characters." }); return; }
+    setSaving(true); setMessage(null);
+    const secondaryApp = initializeApp(firebaseConfig, "create-user-" + Date.now());
+    const secondaryAuth = getAuth(secondaryApp);
+    let uid = null;
+    try {
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, form.email.trim(), form.password);
+      uid = cred.user.uid;
+      await setDoc(doc(db, "users", uid), {
+        name: form.name.trim() || form.email.trim(), email: form.email.trim(),
+        role: form.role, stores: form.stores, createdAt: serverTimestamp(), createdByUid: user.uid,
+      });
+      setMessage({ ok: true, text: `Account created for ${form.email.trim()}. They can sign in now.` });
+      setForm(blank); refresh();
+    } catch (err) {
+      if (uid) {
+        setMessage({ ok: false, text: `The login was created, but saving its profile was blocked by Firestore rules (${err.code ?? err.message}). In Firebase Console → Firestore, add document users/${uid} with fields name, role ("${form.role}") and stores (${JSON.stringify(form.stores)}).` });
+      } else if (err.code === "auth/email-already-in-use") {
+        setMessage({ ok: false, text: "That email already has an account." });
+      } else {
+        setMessage({ ok: false, text: err.message ?? "Could not create the account." });
+      }
+    } finally {
+      await signOut(secondaryAuth).catch(() => {});
+      await deleteApp(secondaryApp).catch(() => {});
+      setSaving(false);
+    }
+  }
+
+  async function toggleMemberStore(m, id) {
+    const current = resolveUserStores(m);
+    const next = current.includes(id) ? current.filter((s) => s !== id) : [...current, id];
+    if (next.length === 0) { setMessage({ ok: false, text: "An account needs at least one store." }); return; }
+    try { await updateDoc(doc(db, "users", m.id), { stores: next }); refresh(); }
+    catch (err) { setMessage({ ok: false, text: err.message ?? "Could not update store access." }); }
+  }
+
+  return (
+    <div className="card" style={{ marginBottom: 20 }}>
+      <div className="card-title">Team accounts &amp; store access</div>
+      <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 14 }}>
+        A cashier who serves both stores gets both ticked — at the till, each scanned item is routed to its own store automatically.
+        Tick only one store for someone who should see just that store's stock and reports.
+      </div>
+
+      {listError && <div className="form-error" style={{ marginTop: 0 }}>{listError}</div>}
+      {members && members.length > 0 && (
+        <div style={{ overflowX: "auto", marginBottom: 18 }}>
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Store access (tap to change)</th></tr></thead>
+            <tbody>
+              {members.map((m) => {
+                const access = resolveUserStores(m);
+                return (
+                  <tr key={m.id}>
+                    <td>{m.name ?? "—"}{m.email ? <div style={{ fontSize: 12, color: "var(--ink-faint)" }}>{m.email}</div> : null}</td>
+                    <td><span className={`role-badge ${m.role === "manager" ? "manager" : "staff"}`}>{m.role ?? "staff"}</span></td>
+                    <td>
+                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                        {STORE_IDS.map((id) => (
+                          <button key={id} type="button" className="btn btn-sm"
+                            disabled={!userStores.includes(id)}
+                            style={access.includes(id)
+                              ? { background: STORES[id].chip.bg, color: STORES[id].chip.fg }
+                              : { background: "transparent", color: "var(--ink-faint)", border: "1px dashed var(--border)" }}
+                            onClick={() => toggleMemberStore(m, id)}>
+                            {access.includes(id) ? "✓ " : ""}{STORES[id].short}
+                          </button>
+                        ))}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <form onSubmit={handleCreate} style={{ maxWidth: 520 }}>
+        <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 10 }}>Add an account</div>
+        <div className="field-row">
+          <div className="field"><label>Name</label><input value={form.name} onChange={(ev) => setForm({ ...form, name: ev.target.value })} required /></div>
+          <div className="field">
+            <label>Role</label>
+            <select value={form.role} onChange={(ev) => setForm({ ...form, role: ev.target.value })}>
+              <option value="staff">Staff</option>
+              <option value="manager">Manager</option>
+            </select>
+          </div>
+        </div>
+        <div className="field-row">
+          <div className="field"><label>Email</label><input type="email" autoComplete="off" value={form.email} onChange={(ev) => setForm({ ...form, email: ev.target.value })} required /></div>
+          <div className="field"><label>Password (min. 6)</label><input type="text" autoComplete="off" value={form.password} onChange={(ev) => setForm({ ...form, password: ev.target.value })} required /></div>
+        </div>
+        <div className="field">
+          <label>Works in</label>
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            {userStores.map((id) => (
+              <label key={id} style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--ink)", fontWeight: 500 }}>
+                <input type="checkbox" checked={form.stores.includes(id)} onChange={() => toggleFormStore(id)} /> {STORES[id].name}
+              </label>
+            ))}
+          </div>
+        </div>
+        {message && <div className={message.ok ? "" : "form-error"} style={message.ok ? { color: "var(--mint)", fontSize: 13, marginBottom: 12 } : { marginTop: 0 }}>{message.text}</div>}
+        <button className="btn btn-primary" type="submit" disabled={saving}>{saving ? "Creating…" : "Create account"}</button>
+      </form>
+    </div>
+  );
+}
+
+// ============================================================================
 // page: Export
 // ============================================================================
 function Export() {
+  const { activeStore, store } = useStore();
   const [preset, setPreset] = useState("30 days");
   const [custom, setCustom] = useState({});
   const [exporting, setExporting] = useState(false);
@@ -3094,7 +3559,7 @@ function Export() {
   const [wiping, setWiping] = useState(false);
 
    async function handleWipeTransactions() {
-    if (!confirm("⚠️ WARNING: This will permanently delete ALL sales transactions. This action cannot be undone. Are you sure?")) return;
+    if (!confirm(`⚠️ WARNING: This will permanently delete ALL sales transactions of ${store.name}. The other store is not touched. This action cannot be undone. Are you sure?`)) return;
     
     if (prompt("Type 'DELETE' to confirm:") !== "DELETE") {
       setToast("Action cancelled.");
@@ -3103,7 +3568,10 @@ function Export() {
    
     setWiping(true);
     try {
-      const salesSnap = await getDocs(collection(db, "sales"));
+      const allSalesSnap = await getDocs(collection(db, "sales"));
+      // Only this store's sales — never the other store's.
+      const salesSnap = { docs: allSalesSnap.docs.filter((d) => storeIdOf(d.data()) === activeStore) };
+      salesSnap.size = salesSnap.docs.length; salesSnap.empty = salesSnap.size === 0;
       
       if (salesSnap.empty) {
         setToast("No transactions to delete.");
@@ -3137,8 +3605,8 @@ function Export() {
 
   useEffect(() => {
     getSettings().then((s) => setMaxDiscount(s.staffMaxDiscountPercent)).catch(() => {});
-    getDocs(query(collection(db, "auditLog"), orderBy("createdAt", "desc"), limit(20)))
-      .then((snap) => setAuditLog(snap.docs.map((d) => { const data = d.data(); return { id: d.id, ...data, createdAt: data.createdAt?.toDate?.() ?? new Date() }; })))
+    getDocs(query(collection(db, "auditLog"), orderBy("createdAt", "desc"), limit(60)))
+      .then((snap) => setAuditLog(snap.docs.map((d) => { const data = d.data(); return { id: d.id, ...data, store: storeIdOf(data), createdAt: data.createdAt?.toDate?.() ?? new Date() }; }).filter((a) => a.store === activeStore)))
       .catch(() => {});
   }, []);
 
@@ -3153,7 +3621,8 @@ function Export() {
     try {
       const { from, to } = resolveRange(preset, custom);
       const [products, sales, corrections, adjustments, shifts] = await Promise.all([
-        listProducts(), listSales({ from, to }), listCorrections({}), listAdjustments({}), listShifts({ max: 500 }),
+        listProducts(activeStore), listSales({ from, to, store: activeStore }), listCorrections({ store: activeStore }),
+        listAdjustments({ store: activeStore }), listShifts({ max: 500, store: activeStore }),
       ]);
 
       const wb = XLSX.utils.book_new();
@@ -3229,7 +3698,7 @@ function Export() {
       }))), "Cash Shifts");
 
       const stamp = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `kirakira-export-${preset.replace(/\s+/g, "-").toLowerCase()}-${stamp}.xlsx`);
+      XLSX.writeFile(wb, `${store.short.toLowerCase().replace(/\s+/g, "-")}-export-${preset.replace(/\s+/g, "-").toLowerCase()}-${stamp}.xlsx`);
       setToast("Export downloaded.");
     } catch (err) { setToast(err.message ?? "Export failed."); } finally { setExporting(false); }
   }
@@ -3237,7 +3706,7 @@ function Export() {
   return (
     <div>
       <div className="page-header">
-        <div><h2>Export to Excel</h2><div className="subtitle">Download a workbook for accounting, business review, or planning.</div></div>
+        <div><h2>Export to Excel</h2><div className="subtitle">{store.name} — download a workbook for accounting, business review, or planning.</div></div>
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>
@@ -3250,7 +3719,7 @@ function Export() {
       </div>
 
       <div className="card" style={{ marginBottom: 20, maxWidth: 420 }}>
-        <div className="card-title">POS settings</div>
+        <div className="card-title">POS settings (shared by both stores)</div>
         <div className="field"><label>Staff discount limit without approval (%)</label><input type="number" min="0" max="100" value={maxDiscount} onChange={(ev) => setMaxDiscount(ev.target.value)} /></div>
         <button className="btn btn-secondary" onClick={handleSaveSettings} disabled={savingSettings}>{savingSettings ? "Saving…" : "Save"}</button>
       </div>
@@ -3258,14 +3727,16 @@ function Export() {
       <div className="card" style={{ marginBottom: 20, maxWidth: 420, borderColor: "var(--danger)" }}>
         <div className="card-title" style={{ color: "var(--danger)" }}>Danger Zone</div>
         <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 12 }}>
-          Delete transaction data altogether / reset the store data after the software testing phase. <br/><br/>
+          Delete <strong>{store.name}</strong> transaction data altogether / reset this store's data after the software testing phase. The other store's transactions are left alone. <br/><br/>
           <strong>Note:</strong> Product stocks will not be restored.
         </div>
         <button className="btn btn-danger" onClick={handleWipeTransactions} disabled={wiping}>
-          {wiping ? "Deleting transactions..." : "Deleting All Transations"}
+          {wiping ? "Deleting transactions..." : `Delete All ${store.short} Transactions`}
         </button>
       </div>
        
+      <TeamCard />
+
       <div className="card">
         <div className="card-title">Recent price / stock edits</div>
         {auditLog.length === 0 ? <div className="empty-state">No direct catalogue edits logged yet.</div> : (
@@ -3322,6 +3793,14 @@ function FullScreenLoader() {
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", color: "var(--ink-soft)" }}>Loading…</div>;
 }
 
+// Remounts a back-office page when the active store changes, so it reloads
+// that store's data. The POS is deliberately NOT wrapped: it serves every
+// store at once and must keep its cart when the skin is switched.
+function StoreScoped({ children }) {
+  const { activeStore } = useStore();
+  return <React.Fragment key={activeStore}>{children}</React.Fragment>;
+}
+
 function App() {
   return (
     <HashRouter>
@@ -3334,12 +3813,12 @@ function App() {
               <Layout>
                 <Routes>
                   <Route path="/" element={<POS />} />
-                  <Route path="/inventory" element={<Inventory />} />
-                  <Route path="/labels" element={<Labels />} />
-                  <Route path="/analytics" element={<RequireManager><AnalyticsManager /></RequireManager>} />
-                  <Route path="/adjustments" element={<Adjustments />} />
-                  <Route path="/shift" element={<Shift />} />
-                  <Route path="/export" element={<RequireManager><Export /></RequireManager>} />
+                  <Route path="/inventory" element={<StoreScoped><Inventory /></StoreScoped>} />
+                  <Route path="/labels" element={<StoreScoped><Labels /></StoreScoped>} />
+                  <Route path="/analytics" element={<RequireManager><StoreScoped><AnalyticsManager /></StoreScoped></RequireManager>} />
+                  <Route path="/adjustments" element={<StoreScoped><Adjustments /></StoreScoped>} />
+                  <Route path="/shift" element={<StoreScoped><Shift /></StoreScoped>} />
+                  <Route path="/export" element={<RequireManager><StoreScoped><Export /></StoreScoped></RequireManager>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Layout>
@@ -3358,7 +3837,9 @@ const root = createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <AuthProvider>
-      <App />
+      <StoreProvider>
+        <App />
+      </StoreProvider>
     </AuthProvider>
   </React.StrictMode>
 );
